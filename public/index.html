@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Salary Management System</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>Welcome to the Salary Management System</h1>
+  <p id="welcomeMsg"></p>
+
+  <button onclick="location.href='/add-employee'">Add Employee</button>
+  <button onclick="location.href='/calculate_salary.html'">Calculate Salary</button>
+  <button onclick="location.href='/generate_payslip.html'">Generate Payslip</button>
+  <button onclick="logout()">Logout</button>
+  <a href="/view_salary.html">View Employee Salaries</a>
+  
+  <script>
+    const token = localStorage.getItem('token');
+    if (!token) {
+      alert('Please login first');
+      window.location.href = '/login.html';
+    }
+
+    // Optional: display welcome message
+    const username = localStorage.getItem('username');
+    if (username) {
+      document.getElementById('welcomeMsg').textContent = `Logged in as ${username}`;
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('username');
+      window.location.href = '/login.html';
+    }
+  </script>
+</body>
+</html>

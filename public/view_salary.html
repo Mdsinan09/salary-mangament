@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Salary</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h2>View Employee Salary</h2>
+  
+  <form id="viewSalaryForm">
+    <label for="employee_id">Select Employee:</label>
+    <select id="employee_id" name="employee_id" required>
+      <option value="">Select an employee</option>
+    </select><br><br>
+
+    <label for="month">Select Month:</label>
+    <select id="month" name="month" required>
+      <option value="">Select month</option>
+      <option value="January">January</option>
+      <option value="February">February</option>
+      <option value="March">March</option>
+      <option value="April">April</option>
+      <option value="May">May</option>
+      <option value="June">June</option>
+      <option value="July">July</option>
+      <option value="August">August</option>
+      <option value="September">September</option>
+      <option value="October">October</option>
+      <option value="November">November</option>
+      <option value="December">December</option>
+    </select><br><br>
+
+    <label for="year">Select Year:</label>
+    <select id="year" name="year" required>
+      <option value="">Select year</option>
+      <option value="2024">2024</option>
+      <option value="2023">2023</option>
+      <option value="2022">2022</option>
+    </select><br><br>
+    
+    <button type="submit">View Salary</button>
+  </form>
+
+  <div id="salaryInfo"></div>
+  
+  <script>
+    // Fetch the employee list when the page loads
+    async function fetchEmployeeList() {
+      try {
+        const res = await fetch('/api/employees');
+        const employees = await res.json();
+        
+        const employeeSelect = document.getElementById('employee_id');
+        employeeSelect.innerHTML = '<option value="">Select an employee</option>';
+        
+        employees.forEach(employee => {
+          const option = document.createElement('option');
+          option.value = employee.id;
+          option.textContent = employee.name;
+          employeeSelect.appendChild(option);
+        });
+      } catch (error) {
+        console.error('Error fetching employees:', error);
+        document.getElementById('salaryInfo').innerHTML = `
+          <div class="alert alert-danger">
+            ❌ Error loading employees: ${error.message}
+          </div>
+        `;
+      }
+    }
+
+    // Handle form submission
+    document.getElementById('viewSalaryForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const token = localStorage.getItem('token');
+      if (!token) {
+        alert('Please login first');
+        window.location.href = '/login.html';
+        return;
+      }
+
+      const employeeId = document.getElementById('employee_id').value;
+      const month = document.getElementById('month').value;
+      const year = document.getElementById('year').value;
+
+      try {
+        const res = await fetch(`/api/view-salary-details/${employeeId}?month=${month}&year=${year}`, {
+          headers: {
+            'Authorization': token
+          }
+        });
+
+        if (!res.ok) {
+          const error = await res.json();
+          throw new Error(error.message);
+        }
+
+        const salary = await res.json();
+        
+        // Display salary information
+        document.getElementById('salaryInfo').innerHTML = `
+          <div class="salary-details">
+            <h3>Salary Details for ${salary.employee_name}</h3>
+            <p><strong>Month:</strong> ${salary.month}</p>
+            <p><strong>Year:</strong> ${salary.year}</p>
+            <p><strong>Total Salary:</strong> ₹${salary.total_salary}</p>
+            <p><strong>Generated On:</strong> ${new Date(salary.created_at).toLocaleString()}</p>
+          </div>
+        `;
+      } catch (error) {
+        document.getElementById('salaryInfo').innerHTML = `
+          <div class="alert alert-danger">
+            ❌ ${error.message}
+          </div>
+        `;
+      }
+    });
+
+    // Fetch employees on page load
+    fetchEmployeeList();
+  </script>
+</body>
+</html>

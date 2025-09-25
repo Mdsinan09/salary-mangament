@@ -1,0 +1,323 @@
+/* Global Styles */
+:root {
+  --primary-color: #3498db;
+  --primary-dark: #2980b9;
+  --secondary-color: #2c3e50;
+  --success-color: #2ecc71;
+  --danger-color: #e74c3c;
+  --light-gray: #f5f5f5;
+  --medium-gray: #ddd;
+  --dark-gray: #7f8c8d;
+  --white: #ffffff;
+  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 4px 8px rgba(0, 0, 0, 0.15);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--light-gray);
+  color: var(--secondary-color);
+  line-height: 1.6;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3 {
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.5rem;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h2 {
+  font-size: 2rem;
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+h3 {
+  font-size: 1.5rem;
+  margin-bottom: 20px;
+}
+
+/* Form Styles */
+form {
+  background-color: var(--white);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  max-width: 500px;
+  margin: 20px auto;
+  transition: var(--transition);
+}
+
+form:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 2px solid var(--medium-gray);
+  border-radius: 6px;
+  font-size: 16px;
+  transition: var(--transition);
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+/* Button Styles */
+button {
+  background-color: var(--primary-color);
+  color: var(--white);
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 15px;
+  transition: var(--transition);
+  width: 100%;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+button:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Dashboard Styles */
+#welcomeMsg {
+  margin-bottom: 25px;
+  font-size: 18px;
+  color: var(--dark-gray);
+  text-align: center;
+  padding: 15px;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+/* Result Box Styles */
+#result, #salaryInfo {
+  background-color: var(--white);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  margin-top: 25px;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+#result {
+  font-family: 'Courier New', monospace;
+  background-color: #f8f9fa;
+  border-left: 4px solid var(--primary-color);
+}
+
+/* Navigation Styles */
+a {
+  display: inline-block;
+  margin: 10px 0;
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 4px;
+  transition: var(--transition);
+}
+
+a:hover {
+  background-color: rgba(52, 152, 219, 0.1);
+  text-decoration: none;
+}
+
+/* Alert Messages */
+.alert {
+  padding: 15px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-weight: 500;
+}
+
+.alert-success {
+  background-color: rgba(46, 204, 113, 0.1);
+  color: var(--success-color);
+  border-left: 4px solid var(--success-color);
+}
+
+.alert-danger {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: var(--danger-color);
+  border-left: 4px solid var(--danger-color);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  body {
+    padding: 15px;
+  }
+  
+  h1 {
+    font-size: 2rem;
+  }
+  
+  h2 {
+    font-size: 1.75rem;
+  }
+  
+  form {
+    padding: 20px;
+    margin: 15px auto;
+  }
+  
+  input, select {
+    padding: 10px;
+  }
+  
+  button {
+    padding: 10px 20px;
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+form, #result, #salaryInfo {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Payslip Styles */
+.payslip {
+  background-color: var(--white);
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  margin-top: 25px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.payslip-header {
+  border-bottom: 2px solid var(--medium-gray);
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.payslip-header p {
+  margin: 5px 0;
+  font-size: 16px;
+}
+
+.payslip-details {
+  margin: 20px 0;
+}
+
+.payslip-details h4 {
+  color: var(--secondary-color);
+  margin: 15px 0 10px;
+  font-size: 18px;
+}
+
+.payslip-details p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+
+.net-salary {
+  font-size: 24px !important;
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-top: 15px !important;
+  padding-top: 15px;
+  border-top: 2px solid var(--medium-gray);
+}
+
+.payslip-footer {
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--medium-gray);
+  font-size: 14px;
+  color: var(--dark-gray);
+  text-align: center;
+}
+
+/* Salary Details Styles */
+.salary-details {
+  background-color: var(--white);
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  margin-top: 25px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.salary-details h3 {
+  color: var(--secondary-color);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--medium-gray);
+}
+
+.salary-details p {
+  margin: 10px 0;
+  font-size: 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.salary-details p strong {
+  color: var(--secondary-color);
+}
+
+/* Alert Styles */
+.alert {
+  padding: 15px;
+  border-radius: 6px;
+  margin: 15px 0;
+  font-weight: 500;
+}
+
+.alert-danger {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: var(--danger-color);
+  border-left: 4px solid var(--danger-color);
+} 
